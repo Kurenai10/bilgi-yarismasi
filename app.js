@@ -125,6 +125,7 @@ async function startSolo() {
   if (!ids.length) return alert(t("Henüz deneme sorusu eklenmemiş."));
   const old = (await get(pRef())).val();
   if (old && old.q && !seen[old.q]) await markSeen(old.q);
+  if (old && old.alive) { await set(pRef(), { ...old, alive: false }).catch(() => {}); await saveRecord(old.score || 0); }
   const k = pickNew();
   if (!k) return soloAllSeen();
   try { await set(pRef(), { name: savedName, index: 0, score: 0, alive: true, startedAt: serverTimestamp(), q: k }); }
