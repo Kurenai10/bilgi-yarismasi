@@ -68,9 +68,9 @@ $("addBtn").onclick = async () => {
 async function publishPractice() {
   const l = lists.practiceBank;
   await update(ref(db), {
-    practiceQuestions: l.map(q => ({ text: q.text, options: q.options, level: q.level, duration: q.duration, en: q.en || null, pt: q.pt || null })),
-    practiceAnswers: l.map(q => q.correct),
-    "practiceMeta/count": l.length
+    practiceQuestions: Object.fromEntries(l.map(q => [q.id, { text: q.text, options: q.options, level: q.level, duration: q.duration, en: q.en || null, pt: q.pt || null }])),
+    practiceAnswers: Object.fromEntries(l.map(q => [q.id, q.correct])),
+    "practiceMeta/count": l.length, "practiceMeta/ids": l.map(q => q.id)
   }).catch(e => console.warn(e));
 }
 

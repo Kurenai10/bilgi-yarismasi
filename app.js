@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, set, get, remove, onValue, off, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { firebaseConfig } from "./config.js";
-import { t, setLang, apply, loc, lang } from "./i18n.js";
+import { t, setLang, apply, loc, lang } from "./i18n.js?v=2";
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id), L = ["A","B","C","D"];
@@ -105,41 +105,61 @@ function renderLive() {
 }
 
 /* ---------- bireysel deneme ---------- */
-// Kurallar sunucuda (Firebase) denetlenir: bir anda yalnızca sıradaki soru okunabilir,
-// doğru cevap gönderilmez; yanlış cevap veya süre bitimi sonrası ilerleme kabul edilmez.
+// Kurallar sunucuda (Firebase) denetlenir: oyuncu yalnızca o an kendisine çıkan soruyu okuyabilir,
+// doğru cevap gönderilmez; bir kez çıkan soru o oyuncuya bir daha çıkmaz.
 const pRef = () => ref(db, `practice/${uid}`);
-async function startSolo() {
-  const count = (await get(ref(db, "practiceMeta/count"))).val() || 0;
-  if (!count) return alert(t("Henüz deneme sorusu eklenmemiş."));
-  try {
-    await remove(ref(db, `practiceTries/${uid}`)).catch(() => {});
-    await set(pRef(), { name: savedName, index: 0, score: 0, alive: true, startedAt: serverTimestamp() });
-  } catch (e) { return alert(t("Deneme başlatılamadı:") + " " + e.message); }
-  soloStep(count);
+let ids = [], seen = {};
+async function loadPool() {
+  ids = (await get(ref(db, "practiceMeta/ids"))).val() || [];
+  seen = (await get(ref(db, `practiceSeen/${uid}`))).val() || {};
 }
-async function soloStep(count) {
+const pickNew = (skip) => { const u = ids.filter(k => !seen[k] && k !== skip); return u.length ? u[Math.floor(Math.random() * u.length)] : null; };
+const markSeen = async k => { seen[k] = true; await set(ref(db, `practiceSeen/${uid}/${k}`), true).catch(() => {}); };
+async function startSolo() {
+  await loadPool();
+  if (!ids.length) return alert(t("Henüz deneme sorusu eklenmemiş."));
+  const old = (await get(pRef())).val();
+  if (old && old.q && !seen[old.q]) await markSeen(old.q);
+  const k = pickNew();
+  if (!k) return soloAllSeen();
+  try { await set(pRef(), { name: savedName, index: 0, score: 0, alive: true, startedAt: serverTimestamp(), q: k }); }
+  catch (e) { return alert(t("Deneme başlatılamadı:") + " " + e.message); }
+  await markSeen(k);
+  soloStep();
+}
+async function soloStep() {
   const p = (await get(pRef())).val();
-  if (p.index >= count) return soloEnd(p, count, true);
-  const qd = (await get(ref(db, `practiceQuestions/${p.index}`))).val();
-  onTimeout = () => soloOut(p, count, t("⌛ Süre doldu!"));
-  drawQuestion({ ...qd, startedAt: p.startedAt }, `${t("Soru")} ${p.index + 1}/${count}`, p.score, async i => {
-    try { await set(ref(db, `practiceTries/${uid}/${p.index}`), { choice: i, at: serverTimestamp() }); }
-    catch { return soloOut(p, count, t("⌛ Süre doldu!")); }
+  if (!p.q) return soloEnd(p);
+  const qd = (await get(ref(db, `practiceQuestions/${p.q}`))).val();
+  const left = ids.filter(k => !seen[k]).length;
+  onTimeout = () => soloOut(p, t("⌛ Süre doldu!"));
+  drawQuestion({ ...qd, startedAt: p.startedAt }, `${t("Soru")} ${p.index + 1} · ${left} ${t("yeni soru kaldı")}`, p.score, async i => {
+    try { await set(ref(db, `practiceTries/${uid}/${p.q}`), { choice: i, at: serverTimestamp() }); }
+    catch { return soloOut(p, t("⌛ Süre doldu!")); }
+    const next = pickNew(p.q);
+    const np = { name: p.name, index: p.index + 1, score: p.score + 1, alive: true, startedAt: serverTimestamp() };
+    if (next) np.q = next;
     try {
-      await set(pRef(), { name: p.name, index: p.index + 1, score: p.score + 1, alive: true, startedAt: serverTimestamp() });
-      paint(i); $("msg").textContent = t("✅ Doğru!"); stopQuestion(); setTimeout(() => soloStep(count), 1100);
-    } catch { soloOut(p, count, t("❌ Yanlış cevap!")); }
+      await set(pRef(), np);
+      if (next) await markSeen(next);
+      paint(i); $("msg").textContent = t("✅ Doğru!"); stopQuestion(); setTimeout(soloStep, 1100);
+    } catch { soloOut(p, t("❌ Yanlış cevap!")); }
   });
 }
-async function soloOut(p, count, why) {
+async function soloOut(p, why) {
   stopQuestion(); $("msg").textContent = why; boom();
   await set(pRef(), { ...p, alive: false }).catch(() => {});
   await saveRecord(p.score);
-  setTimeout(() => { $("outWhy").textContent = why; $("outScore").textContent = p.score; $("again").classList.remove("hidden"); show("out"); }, 900);
+  const more = ids.some(k => !seen[k]);
+  setTimeout(() => { $("outWhy").textContent = why; $("outScore").textContent = p.score; $("again").classList.toggle("hidden", !more); show("out"); }, 900);
 }
-async function soloEnd(p, count) {
+async function soloEnd(p) {
+  await set(pRef(), { ...p, alive: false }).catch(() => {});
   await saveRecord(p.score);
-  $("winTitle").textContent = t("TÜM SORULAR BİTTİ! 🎉"); $("winText").textContent = `${count} ${t("sorunun hepsini bildin!")}`; $("again2").classList.remove("hidden"); show("win");
+  $("winTitle").textContent = t("TÜM SORULAR BİTTİ! 🎉"); $("winText").textContent = t("Bütün soruları gördün, yeni sorular eklenince tekrar gel!"); $("again2").classList.add("hidden"); show("win");
+}
+function soloAllSeen() {
+  $("winTitle").textContent = t("TÜM SORULAR BİTTİ! 🎉"); $("winText").textContent = t("Bütün soruları gördün, yeni sorular eklenince tekrar gel!"); $("again2").classList.add("hidden"); show("win");
 }
 async function saveRecord(score) {
   if (score <= 0) return;

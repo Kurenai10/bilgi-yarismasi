@@ -24,7 +24,7 @@ const D = {
     "✅ Doğru! Bir sonraki soruya geçiyorsun.": "✅ Correct! You're moving on to the next question.", "Henüz deneme sorusu eklenmemiş.": "No practice questions have been added yet.",
     "Deneme başlatılamadı:": "Couldn't start practice:", "⌛ Süre doldu!": "⌛ Time's up!", "✅ Doğru!": "✅ Correct!", "❌ Yanlış cevap!": "❌ Wrong answer!",
     "TÜM SORULAR BİTTİ! 🎉": "ALL QUESTIONS DONE! 🎉", "sorunun hepsini bildin!": "questions, you got them all!", "Bağlantı hatası:": "Connection error:",
-    "kolay": "easy", "orta": "medium", "zor": "hard"
+    "yeni soru kaldı": "new questions left", "Bütün soruları gördün, yeni sorular eklenince tekrar gel!": "You've seen every question. Come back when new ones are added!", "kolay": "easy", "orta": "medium", "zor": "hard"
   },
   pt: {
     "BİLGİ YARIŞMASI": "QUIZ",
@@ -49,7 +49,7 @@ const D = {
     "✅ Doğru! Bir sonraki soruya geçiyorsun.": "✅ Correto! Você vai para a próxima pergunta.", "Henüz deneme sorusu eklenmemiş.": "Ainda não há perguntas de treino.",
     "Deneme başlatılamadı:": "Não foi possível iniciar o treino:", "⌛ Süre doldu!": "⌛ Acabou o tempo!", "✅ Doğru!": "✅ Correto!", "❌ Yanlış cevap!": "❌ Resposta errada!",
     "TÜM SORULAR BİTTİ! 🎉": "TODAS AS PERGUNTAS CONCLUÍDAS! 🎉", "sorunun hepsini bildin!": "perguntas, você acertou todas!", "Bağlantı hatası:": "Erro de conexão:",
-    "kolay": "fácil", "orta": "médio", "zor": "difícil"
+    "yeni soru kaldı": "perguntas novas restantes", "Bütün soruları gördün, yeni sorular eklenince tekrar gel!": "Você já viu todas as perguntas. Volte quando novas forem adicionadas!", "kolay": "fácil", "orta": "médio", "zor": "difícil"
   }
 };
 export let lang = localStorage.getItem("bbLang") || ({ en: "en", pt: "pt" }[navigator.language.slice(0, 2)] || "tr");
