@@ -2,6 +2,8 @@ export const LANGS = { tr: "🇹🇷 TR", en: "🇬🇧 EN", pt: "🇧🇷 PT" }
 const D = {
   tr: {},
   en: {
+    "Henüz kimse oynamadı.": "Nobody has played yet.",
+    "Son Oynayanlar": "Recent Players",
     "BİLGİ YARIŞMASI": "QUIZ SHOW",
     "💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.": "💣 Wrong answer = BOOM! Time runs out = BOOM! Last one standing wins.",
     "🎙️ Canlı Yarışma": "🎙️ Live Quiz", "Sunucu başlatınca oyna": "Play when the host starts",
@@ -27,6 +29,8 @@ const D = {
     "yeni soru kaldı": "new questions left", "Bütün soruları gördün, yeni sorular eklenince tekrar gel!": "You've seen every question. Come back when new ones are added!", "kolay": "easy", "orta": "medium", "zor": "hard"
   },
   pt: {
+    "Henüz kimse oynamadı.": "Ninguém jogou ainda.",
+    "Son Oynayanlar": "Jogadores Recentes",
     "BİLGİ YARIŞMASI": "QUIZ",
     "💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.": "💣 Resposta errada = BOOM! Acabou o tempo = BOOM! O último a sobrar vence.",
     "🎙️ Canlı Yarışma": "🎙️ Quiz ao Vivo", "Sunucu başlatınca oyna": "Jogue quando o anfitrião começar",

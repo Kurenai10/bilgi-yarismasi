@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, set, get, remove, onValue, off, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { firebaseConfig } from "./config.js";
-import { t, setLang, apply, loc, lang } from "./i18n.js?v=2";
+import { t, setLang, apply, loc, lang } from "./i18n.js?v=3";
 
 const app = initializeApp(firebaseConfig, "oyuncu"), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id), L = ["A","B","C","D"];
@@ -62,8 +62,13 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b)); startBoard(); });
 function startBoard() {
   if (!uid) return; if (boardUnsub) boardUnsub();
-  const r = tab === "solo" ? query(ref(db, "practiceBoard"), orderByChild("score"), limitToLast(300)) : ref(db, "players");
+  const r = tab === "solo" ? query(ref(db, "practiceBoard"), orderByChild("score"), limitToLast(300)) : tab === "recent" ? query(ref(db, "practiceRecent"), orderByChild("at"), limitToLast(20)) : ref(db, "players");
   boardUnsub = onValue(r, s => {
+    if (tab === "recent") {
+      const rows = Object.values(s.val() || {}).sort((a, b) => (b.at || 0) - (a.at || 0));
+      $("board").innerHTML = rows.length ? `<tr><th>${t("Oyuncu")}</th><th style="text-align:right">${t("Doğru")}</th></tr>` + rows.map(p => `<tr><td>${esc(p.name)}</td><td class="pts">${p.score || 0}</td></tr>`).join("") : `<tr><td class="muted center">${t("Henüz kimse oynamadı.")}</td></tr>`;
+      return;
+    }
     const best = {};
     for (const p of Object.values(s.val() || {})) {
       const k = String(p.name || "").trim().toLocaleLowerCase("tr");
@@ -168,6 +173,7 @@ function soloAllSeen() {
   $("winTitle").textContent = t("TÜM SORULAR BİTTİ! 🎉"); $("winText").textContent = t("Bütün soruları gördün, yeni sorular eklenince tekrar gel!"); $("again2").classList.add("hidden"); show("win");
 }
 async function saveRecord(score) {
+  await set(ref(db, `practiceRecent/${uid}`), { name: savedName, score: score || 0, at: serverTimestamp() }).catch(() => {});
   if (score <= 0) return;
   const br = ref(db, `practiceBoard/${uid}`), old = (await get(br)).val();
   if (!old || score > old.score) await set(br, { name: savedName, score, at: serverTimestamp() }).catch(() => {});
