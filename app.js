@@ -39,8 +39,10 @@ function timer() {
 function stopQuestion() { clearInterval(tick); q = null; }
 
 /* ---------- giriş ---------- */
-onAuthStateChanged(auth, u => { if (u) { uid = u.uid; startBoard(); } });
-signInAnonymously(auth).catch(e => alert("Bağlantı hatası: " + e.message));
+onAuthStateChanged(auth, u => {
+  if (!u) return signInAnonymously(auth).catch(e => alert("Bağlantı hatası: " + e.message));
+  uid = u.uid; startBoard();
+});
 document.querySelectorAll("[data-home]").forEach(b => b.onclick = goHome);
 function goHome() { stopQuestion(); stopLive(); mode = null; show("home"); }
 $("nameIn").value = savedName;
