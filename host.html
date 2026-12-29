@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunucu Paneli</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>🎙️ SUNUCU PANELİ</h1>
+<section id="login" class="card"><h2>Sunucu girişi</h2>
+  <input id="email" type="email" placeholder="E-posta"><input id="pass" type="password" placeholder="Şifre">
+  <button id="loginBtn">Giriş yap</button></section>
+<div id="panel" class="hidden">
+  <section class="card"><div class="row" style="justify-content:space-between"><h2>Oyun</h2><button class="sec" id="logout">Çıkış</button></div>
+    <p id="status" class="big"></p><p id="live" class="muted"></p>
+    <div class="row">
+      <button id="startBtn">▶ Yarışmayı başlat</button><button id="revealBtn">Cevabı göster</button>
+      <button id="nextBtn">Sonraki soru ▶</button><button class="red" id="resetBtn">Sıfırla</button></div></section>
+  <section class="card"><h2>Yarışmacılar</h2><table><thead><tr><th>Ad</th><th>Puan</th><th>Bu soru</th><th></th></tr></thead><tbody id="players"></tbody></table></section>
+  <section class="card"><h2>Soru ekle</h2>
+    <textarea id="qText" rows="2" placeholder="Soru metni"></textarea>
+    <div class="opts"><input id="o0" placeholder="A şıkkı"><input id="o1" placeholder="B şıkkı"><input id="o2" placeholder="C şıkkı"><input id="o3" placeholder="D şıkkı"></div>
+    <div class="row"><label>Doğru: <select id="corr"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+      <label>Zorluk: <select id="lvl"><option>kolay</option><option selected>orta</option><option>zor</option></select></label>
+      <label>Süre (sn): <input id="dur" type="number" min="5" max="300" style="width:90px"></label></div>
+    <button id="addBtn">Soruyu kaydet</button></section>
+  <section class="card"><h2>Sorular (<span id="qCount">0</span>)</h2><table><tbody id="qList"></tbody></table></section>
+</div></main><script type="module" src="host.js"></script></body></html>

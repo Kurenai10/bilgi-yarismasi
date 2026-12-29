@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilgi Yarışması</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>💣 BİLGİ YARIŞMASI</h1>
+<section id="join" class="card"><h2>Yarışmaya katıl</h2><input id="name" maxlength="30" placeholder="Adınız"><button id="joinBtn">Katıl ve hazır ol</button></section>
+<section id="wait" class="card center hidden"><h2>Hazırsınız, <span id="me"></span>!</h2><p class="big">⏳ Sunucunun yarışmayı başlatması bekleniyor…</p><p>Puanınız: <b id="score1">0</b></p></section>
+<section id="play" class="card hidden">
+  <div class="row" style="justify-content:space-between"><span id="qno" class="muted"></span><span id="lvl" class="muted"></span><span>Puan: <b id="score2">0</b></span></div>
+  <div id="timer" class="timer"></div><div class="bar"><i id="barFill"></i></div>
+  <p id="qtext" class="big"></p><div id="opts" class="opts"></div><p id="msg" class="center big"></p>
+</section>
+<section id="end" class="card center hidden"><h2>🏁 Yarışma bitti</h2><p class="big">Toplam puanınız: <b id="score3">0</b></p></section>
+</main><script type="module" src="player.js"></script></body></html>
