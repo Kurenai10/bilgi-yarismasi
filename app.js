@@ -4,7 +4,7 @@ import { getDatabase, ref, set, get, remove, onValue, off, query, orderByChild, 
 import { firebaseConfig } from "./config.js";
 import { t, setLang, apply, loc, lang } from "./i18n.js?v=2";
 
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
+const app = initializeApp(firebaseConfig, "oyuncu"), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id), L = ["A","B","C","D"];
 const SECTIONS = ["home","name","wait","play","out","win"];
 const show = id => SECTIONS.forEach(s => $(s).classList.toggle("hidden", s !== id));
