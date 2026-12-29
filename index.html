@@ -1,12 +1,35 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bilgi Yarışması</title><link rel="stylesheet" href="style.css"></head><body><main>
-<h1>💣 BİLGİ YARIŞMASI</h1>
-<section id="join" class="card"><h2>Yarışmaya katıl</h2><input id="name" maxlength="30" placeholder="Adınız"><button id="joinBtn">Katıl ve hazır ol</button></section>
-<section id="wait" class="card center hidden"><h2>Hazırsınız, <span id="me"></span>!</h2><p class="big">⏳ Sunucunun yarışmayı başlatması bekleniyor…</p><p>Puanınız: <b id="score1">0</b></p></section>
-<section id="play" class="card hidden">
-  <div class="row" style="justify-content:space-between"><span id="qno" class="muted"></span><span id="lvl" class="muted"></span><span>Puan: <b id="score2">0</b></span></div>
-  <div id="timer" class="timer"></div><div class="bar"><i id="barFill"></i></div>
-  <p id="qtext" class="big"></p><div id="opts" class="opts"></div><p id="msg" class="center big"></p>
+<title>Bombom 337 Bilgi Yarışması</title><link rel="stylesheet" href="style.css"></head><body><main id="app">
+<h1 class="logo">BOMBOM 337<small>BİLGİ YARIŞMASI</small></h1>
+<p class="tag">💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.</p>
+
+<section id="home">
+  <div class="menu">
+    <button id="goLive">🎙️ Canlı Yarışma<span>Sunucu başlatınca oyna</span></button>
+    <button class="sec" id="goSolo">🎯 Bireysel Deneme<span>Tek başına, istediğin zaman</span></button>
+  </div>
+  <div class="card"><h2>🏆 Puan Tablosu</h2>
+    <div class="tabs"><button class="on" data-tab="solo">Deneme Rekorları</button><button data-tab="live">Canlı Yarışma</button></div>
+    <table><tbody id="board"><tr><td class="muted">Yükleniyor…</td></tr></tbody></table>
+  </div>
 </section>
-<section id="end" class="card center hidden"><h2>🏁 Yarışma bitti</h2><p class="big">Toplam puanınız: <b id="score3">0</b></p></section>
-</main><script type="module" src="player.js"></script></body></html>
+
+<section id="name" class="card hidden"><h2 id="nameTitle">Adını yaz</h2>
+  <input id="nameIn" maxlength="30" placeholder="Oyuncu adın"><div class="row"><button id="nameOk">Hazırım!</button><button class="sec" data-home>Geri</button></div></section>
+
+<section id="wait" class="card center hidden"><h2>Hazırsın, <span class="me"></span>!</h2>
+  <div class="bomb tick" style="font-size:80px">💣</div><p class="big">Sunucunun yarışmayı başlatması bekleniyor…</p><button class="sec small" data-home>Ana sayfa</button></section>
+
+<section id="play" class="card hidden">
+  <div class="meta"><span class="pill" id="qno"></span><span class="pill" id="lvl"></span><span class="pill">Puan: <b id="score">0</b></span></div>
+  <div class="fuse"><span class="bomb" id="bomb">💣</span><div class="rope"><i id="rope"></i></div><span class="secs" id="secs"></span></div>
+  <p class="qtext" id="qtext"></p><div class="opts" id="opts"></div><p class="msg" id="msg"></p>
+</section>
+
+<section id="out" class="card center hidden"><div class="boom">💥</div><h2>ELENDİN!</h2><p class="big" id="outWhy"></p>
+  <p>Puanın: <b id="outScore" style="color:var(--gold);font-size:28px">0</b></p><div class="row" style="justify-content:center"><button id="again" class="hidden">Tekrar dene</button><button class="sec" data-home>Ana sayfa</button></div></section>
+
+<section id="win" class="card center hidden"><div class="boom">🏆</div><h2 id="winTitle">TEBRİKLER!</h2><p class="big" id="winText"></p>
+  <div class="row" style="justify-content:center"><button id="again2" class="hidden">Tekrar oyna</button><button class="sec" data-home>Ana sayfa</button></div></section>
+<footer>Hayran yapımı bilgi yarışmasıdır, oyunun resmi sitesi değildir.</footer>
+</main><script src="snow.js"></script><script type="module" src="app.js"></script></body></html>

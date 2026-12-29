@@ -1,22 +1,24 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sunucu Paneli</title><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body><main>
-<h1>🎙️ SUNUCU PANELİ</h1>
+<h1 class="logo">SUNUCU<small>PANELİ</small></h1>
 <section id="login" class="card"><h2>Sunucu girişi</h2>
-  <input id="email" type="email" placeholder="E-posta"><input id="pass" type="password" placeholder="Şifre">
-  <button id="loginBtn">Giriş yap</button></section>
+  <input id="email" type="email" placeholder="E-posta"><input id="pass" type="password" placeholder="Şifre"><button id="loginBtn">Giriş yap</button></section>
 <div id="panel" class="hidden">
-  <section class="card"><div class="row" style="justify-content:space-between"><h2>Oyun</h2><button class="sec" id="logout">Çıkış</button></div>
+  <section class="card"><div class="row" style="justify-content:space-between"><h2>🎙️ Canlı Yarışma</h2><button class="sec small" id="logout">Çıkış</button></div>
     <p id="status" class="big"></p><p id="live" class="muted"></p>
-    <div class="row">
-      <button id="startBtn">▶ Yarışmayı başlat</button><button id="revealBtn">Cevabı göster</button>
-      <button id="nextBtn">Sonraki soru ▶</button><button class="red" id="resetBtn">Sıfırla</button></div></section>
-  <section class="card"><h2>Yarışmacılar</h2><table><thead><tr><th>Ad</th><th>Puan</th><th>Bu soru</th><th></th></tr></thead><tbody id="players"></tbody></table></section>
-  <section class="card"><h2>Soru ekle</h2>
+    <div class="row"><button id="startBtn">▶ Başlat</button><button id="revealBtn">Cevabı göster</button><button id="nextBtn">Sonraki ▶</button><button class="red" id="resetBtn">Sıfırla</button></div>
+    <p class="muted">"Cevabı göster" denince yanlış cevap verenler ve süresi bitenler elenir.</p></section>
+  <section class="card"><h2>👥 Yarışmacılar</h2><table><thead><tr><th>Ad</th><th>Puan</th><th>Durum</th><th></th></tr></thead><tbody id="players"></tbody></table></section>
+  <section class="card"><h2>➕ Soru ekle</h2>
+    <label>Hangi listeye: <select id="target"><option value="questions">Canlı yarışma soruları (gizli)</option><option value="practiceBank">Bireysel deneme soruları</option></select></label>
     <textarea id="qText" rows="2" placeholder="Soru metni"></textarea>
-    <div class="opts"><input id="o0" placeholder="A şıkkı"><input id="o1" placeholder="B şıkkı"><input id="o2" placeholder="C şıkkı"><input id="o3" placeholder="D şıkkı"></div>
+    <div class="opts" style="margin-top:0"><input id="o0" placeholder="A şıkkı"><input id="o1" placeholder="B şıkkı"><input id="o2" placeholder="C şıkkı"><input id="o3" placeholder="D şıkkı"></div>
     <div class="row"><label>Doğru: <select id="corr"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
       <label>Zorluk: <select id="lvl"><option>kolay</option><option selected>orta</option><option>zor</option></select></label>
       <label>Süre (sn): <input id="dur" type="number" min="5" max="300" style="width:90px"></label></div>
     <button id="addBtn">Soruyu kaydet</button></section>
-  <section class="card"><h2>Sorular (<span id="qCount">0</span>)</h2><table><tbody id="qList"></tbody></table></section>
-</div></main><script type="module" src="host.js"></script></body></html>
+  <section class="card"><h2>🔒 Canlı yarışma soruları (<span id="qCount">0</span>)</h2><table><tbody id="qList"></tbody></table></section>
+  <section class="card"><h2>🎯 Bireysel deneme soruları (<span id="pCount">0</span>)</h2>
+    <p class="muted">Bunları siteye giren herkes tek başına çözebilir. Canlı yarışmada soracağınız soruları buraya koymayın.</p>
+    <table><tbody id="pList"></tbody></table><button class="red small" id="clearBoard">Deneme rekorlarını sıfırla</button></section>
+</div></main><script src="snow.js"></script><script type="module" src="host.js"></script></body></html>
