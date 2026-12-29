@@ -1,35 +1,35 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bombom 337 Bilgi Yarışması</title><link rel="stylesheet" href="style.css?v=4"></head><body><img class="side left" src="char-left.svg" alt=""><img class="side right" src="char-right.svg" alt=""><main id="app">
-<h1 class="logo">BOMBOM 337<small>BİLGİ YARIŞMASI</small></h1>
-<p class="tag">💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.</p>
+<title>Bombom 337 Bilgi Yarışması</title><link rel="stylesheet" href="style.css?v=5"></head><body><img class="side left" src="char-left.svg" alt=""><img class="side right" src="char-right.svg" alt=""><main id="app"><div class="langs"><button data-lang="tr">🇹🇷 TR</button><button data-lang="en">🇬🇧 EN</button><button data-lang="pt">🇧🇷 PT</button></div>
+<h1 class="logo">BOMBOM 337<small data-i18n="BİLGİ YARIŞMASI">BİLGİ YARIŞMASI</small></h1>
+<p class="tag" data-i18n="💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.">💣 Yanlış cevap = BOOM! Süre biterse = BOOM! Sona kalan kazanır.</p>
 
 <section id="home">
   <div class="menu">
-    <button id="goLive">🎙️ Canlı Yarışma<span>Sunucu başlatınca oyna</span></button>
-    <button class="sec" id="goSolo">🎯 Bireysel Deneme<span>Tek başına, istediğin zaman</span></button>
+    <button id="goLive"><i data-i18n="🎙️ Canlı Yarışma">🎙️ Canlı Yarışma</i><span data-i18n="Sunucu başlatınca oyna">Sunucu başlatınca oyna</span></button>
+    <button class="sec" id="goSolo"><i data-i18n="🎯 Bireysel Deneme">🎯 Bireysel Deneme</i><span data-i18n="Tek başına, istediğin zaman">Tek başına, istediğin zaman</span></button>
   </div>
-  <div class="card"><h2>🏆 Puan Tablosu</h2>
-    <div class="tabs"><button class="on" data-tab="solo">Deneme Rekorları</button><button data-tab="live">Canlı Yarışma</button></div>
+  <div class="card"><h2 data-i18n="🏆 Puan Tablosu">🏆 Puan Tablosu</h2>
+    <div class="tabs"><button class="on" data-tab="solo" data-i18n="Deneme Rekorları">Deneme Rekorları</button><button data-tab="live" data-i18n="Canlı Yarışma">Canlı Yarışma</button></div>
     <table><tbody id="board"><tr><td class="muted">Yükleniyor…</td></tr></tbody></table>
   </div>
 </section>
 
-<section id="name" class="card hidden"><h2 id="nameTitle">Adını yaz</h2>
-  <input id="nameIn" maxlength="30" placeholder="Oyuncu adın"><div class="row"><button id="nameOk">Hazırım!</button><button class="sec" data-home>Geri</button></div></section>
+<section id="name" class="card hidden"><h2 id="nameTitle" data-i18n="Adını yaz">Adını yaz</h2>
+  <input id="nameIn" maxlength="30" placeholder="Oyuncu adın" data-i18n-ph="Oyuncu adın"><div class="row"><button id="nameOk" data-i18n="Hazırım!">Hazırım!</button><button class="sec" data-home data-i18n="Geri">Geri</button></div></section>
 
-<section id="wait" class="card center hidden"><h2>Hazırsın, <span class="me"></span>!</h2>
-  <div class="bomb tick" style="font-size:80px">💣</div><p class="big">Sunucunun yarışmayı başlatması bekleniyor…</p><button class="sec small" data-home>Ana sayfa</button></section>
+<section id="wait" class="card center hidden"><h2><span data-i18n="Hazırsın,">Hazırsın,</span> <span class="me"></span>!</h2>
+  <div class="bomb tick" style="font-size:80px">💣</div><p class="big" data-i18n="Sunucunun yarışmayı başlatması bekleniyor…">Sunucunun yarışmayı başlatması bekleniyor…</p><button class="sec small" data-home data-i18n="Ana sayfa">Ana sayfa</button></section>
 
 <section id="play" class="card hidden">
-  <div class="meta"><span class="pill" id="qno"></span><span class="pill" id="lvl"></span><span class="pill">Puan: <b id="score">0</b></span></div>
+  <div class="meta"><span class="pill" id="qno"></span><span class="pill" id="lvl"></span><span class="pill"><span data-i18n="Puan:">Puan:</span> <b id="score">0</b></span></div>
   <div class="fuse"><span class="bomb" id="bomb">💣</span><div class="rope"><i id="rope"></i></div><span class="secs" id="secs"></span></div>
   <p class="qtext" id="qtext"></p><div class="opts" id="opts"></div><p class="msg" id="msg"></p>
 </section>
 
-<section id="out" class="card center hidden"><div class="boom">💥</div><h2>ELENDİN!</h2><p class="big" id="outWhy"></p>
-  <p>Puanın: <b id="outScore" style="color:var(--gold);font-size:28px">0</b></p><div class="row" style="justify-content:center"><button id="again" class="hidden">Tekrar dene</button><button class="sec" data-home>Ana sayfa</button></div></section>
+<section id="out" class="card center hidden"><div class="boom">💥</div><h2 data-i18n="ELENDİN!">ELENDİN!</h2><p class="big" id="outWhy"></p>
+  <p><span data-i18n="Puanın:">Puanın:</span> <b id="outScore" style="color:var(--gold);font-size:28px">0</b></p><div class="row" style="justify-content:center"><button id="again" class="hidden" data-i18n="Tekrar dene">Tekrar dene</button><button class="sec" data-home data-i18n="Ana sayfa">Ana sayfa</button></div></section>
 
-<section id="win" class="card center hidden"><div class="boom">🏆</div><h2 id="winTitle">TEBRİKLER!</h2><p class="big" id="winText"></p>
-  <div class="row" style="justify-content:center"><button id="again2" class="hidden">Tekrar oyna</button><button class="sec" data-home>Ana sayfa</button></div></section>
-<footer><b>Bu yarışma Kurenai tarafından hazırlanmıştır.</b><br>Öneri ve sorularınız için Discord: <b>ceren10</b><br><small>Hayran yapımı bilgi yarışmasıdır, oyunun resmi sitesi değildir.</small></footer>
-</main><script src="snow.js"></script><script type="module" src="app.js?v=3"></script></body></html>
+<section id="win" class="card center hidden"><div class="boom">🏆</div><h2 id="winTitle" data-i18n="TEBRİKLER!">TEBRİKLER!</h2><p class="big" id="winText"></p>
+  <div class="row" style="justify-content:center"><button id="again2" class="hidden" data-i18n="Tekrar oyna">Tekrar oyna</button><button class="sec" data-home data-i18n="Ana sayfa">Ana sayfa</button></div></section>
+<footer><b data-i18n="Bu yarışma Kurenai tarafından hazırlanmıştır.">Bu yarışma Kurenai tarafından hazırlanmıştır.</b><br><span data-i18n="Öneri ve sorularınız için Discord:">Öneri ve sorularınız için Discord:</span> <b>ceren10</b><br><small data-i18n="Hayran yapımı bilgi yarışmasıdır, oyunun resmi sitesi değildir.">Hayran yapımı bilgi yarışmasıdır, oyunun resmi sitesi değildir.</small></footer>
+</main><script src="snow.js"></script><script type="module" src="app.js?v=4"></script></body></html>

@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, set, get, remove, onValue, off, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { firebaseConfig } from "./config.js";
+import { t, setLang, apply, loc, lang } from "./i18n.js";
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id), L = ["A","B","C","D"];
@@ -16,8 +17,8 @@ const boom = () => { document.body.classList.remove("shake"); void document.body
 /* ---------- ortak soru ekranı ---------- */
 let q = null, chosen = null, locked = false, onPick = null;
 function drawQuestion(question, label, score, pick) {
-  q = question; chosen = null; locked = false; onPick = pick;
-  $("qno").textContent = label; $("lvl").textContent = (q.level || "").toUpperCase(); $("lvl").className = "pill " + (q.level || "");
+  q = loc(question); chosen = null; locked = false; onPick = pick;
+  $("qno").textContent = label; $("lvl").textContent = t(q.level || "").toUpperCase(); $("lvl").className = "pill " + (q.level || "");
   $("score").textContent = score; $("qtext").textContent = q.text; $("msg").textContent = "";
   $("opts").innerHTML = "";
   q.options.forEach((o, i) => { const b = document.createElement("button"); b.className = "opt"; b.innerHTML = `<b>${L[i]}</b>`; b.append(o);
@@ -40,7 +41,7 @@ function stopQuestion() { clearInterval(tick); q = null; }
 
 /* ---------- giriş ---------- */
 onAuthStateChanged(auth, u => {
-  if (!u) return signInAnonymously(auth).catch(e => alert("Bağlantı hatası: " + e.message));
+  if (!u) return signInAnonymously(auth).catch(e => alert(t("Bağlantı hatası:") + " " + e.message));
   uid = u.uid; startBoard();
 });
 document.querySelectorAll("[data-home]").forEach(b => b.onclick = goHome);
@@ -48,9 +49,9 @@ function goHome() { stopQuestion(); stopLive(); mode = null; show("home"); }
 $("nameIn").value = savedName;
 $("goLive").onclick = () => askName("live");
 $("goSolo").onclick = () => askName("solo");
-function askName(m) { mode = m; $("nameTitle").textContent = m === "live" ? "🎙️ Canlı yarışmaya katıl" : "🎯 Bireysel deneme"; show("name"); $("nameIn").focus(); }
+function askName(m) { mode = m; $("nameTitle").textContent = m === "live" ? t("🎙️ Canlı yarışmaya katıl") : t("🎯 Bireysel Deneme"); show("name"); $("nameIn").focus(); }
 $("nameOk").onclick = () => {
-  const n = $("nameIn").value.trim(); if (!n || !uid) return alert("Lütfen adını yaz.");
+  const n = $("nameIn").value.trim(); if (!n || !uid) return alert(t("Lütfen adını yaz."));
   savedName = n; localStorage.setItem("bbName", n); document.querySelectorAll(".me").forEach(e => e.textContent = n);
   mode === "live" ? joinLive(n) : startSolo();
 };
@@ -64,10 +65,10 @@ function startBoard() {
   const r = tab === "solo" ? query(ref(db, "practiceBoard"), orderByChild("score"), limitToLast(20)) : ref(db, "players");
   boardUnsub = onValue(r, s => {
     const rows = Object.values(s.val() || {}).sort((a, b) => (b.score || 0) - (a.score || 0) || (a.eliminated ? 1 : 0) - (b.eliminated ? 1 : 0));
-    $("board").innerHTML = rows.length ? `<tr><th>#</th><th>Oyuncu</th><th style="text-align:right">${tab === "solo" ? "Doğru" : "Puan"}</th></tr>` + rows.map((p, i) =>
+    $("board").innerHTML = rows.length ? `<tr><th>#</th><th>${t("Oyuncu")}</th><th style="text-align:right">${tab === "solo" ? t("Doğru") : t("Puan")}</th></tr>` + rows.map((p, i) =>
       `<tr class="r${i + 1}"><td class="rank">${["🥇","🥈","🥉"][i] || i + 1}</td><td class="${p.eliminated ? "out" : ""}">${esc(p.name)}${p.eliminated ? " 💥" : ""}</td><td class="pts">${p.score || 0}</td></tr>`).join("")
-      : `<tr><td class="muted center">${tab === "solo" ? "Henüz rekor yok. İlk sen ol!" : "Şu an canlı yarışmada kimse yok."}</td></tr>`;
-  }, () => $("board").innerHTML = `<tr><td class="muted">Tablo yüklenemedi.</td></tr>`);
+      : `<tr><td class="muted center">${tab === "solo" ? t("Henüz rekor yok. İlk sen ol!") : t("Şu an canlı yarışmada kimse yok.")}</td></tr>`;
+  }, () => $("board").innerHTML = `<tr><td class="muted">${t("Tablo yüklenemedi.")}</td></tr>`);
 }
 
 /* ---------- canlı yarışma ---------- */
@@ -77,30 +78,30 @@ async function joinLive(name) {
   const pr = ref(db, `players/${uid}`);
   if (!(await get(pr)).exists()) {
     try { await set(pr, { name, score: 0, joinedAt: serverTimestamp() }); }
-    catch { return alert("Şu an katılamazsın: yarışma başlamış olabilir. Bir sonraki turu bekle."); }
+    catch { return alert(t("Şu an katılamazsın: yarışma başlamış olabilir. Bir sonraki turu bekle.")); }
   }
   stopLive(); const gr = ref(db, "game"); liveRefs = [pr, gr];
-  onValue(pr, s => { me = s.val(); if (!me) { goHome(); alert("Yarışmadan çıkarıldın."); return; } renderLive(); });
+  onValue(pr, s => { me = s.val(); if (!me) { goHome(); alert(t("Yarışmadan çıkarıldın.")); return; } renderLive(); });
   onValue(gr, s => { game = s.val() || { status: "idle" }; renderLive(); });
 }
 function renderLive() {
   if (mode !== "live" || !me || !game) return;
   if (me.eliminated) { stopQuestion(); if (!$("out").classList.contains("hidden")) return;
-    $("outWhy").textContent = "Bomba patladı. Bu yarışmada devam edemezsin."; $("outScore").textContent = me.score || 0; $("again").classList.add("hidden"); boom(); return show("out"); }
+    $("outWhy").textContent = t("Bomba patladı. Bu yarışmada devam edemezsin."); $("outScore").textContent = me.score || 0; $("again").classList.add("hidden"); boom(); return show("out"); }
   if (game.status === "idle") { stopQuestion(); return show("wait"); }
-  if (game.status === "finished") { stopQuestion(); $("winTitle").textContent = "SONA KALDIN! 🎉"; $("winText").textContent = `Toplam puanın: ${me.score || 0}`; $("again2").classList.add("hidden"); return show("win"); }
+  if (game.status === "finished") { stopQuestion(); $("winTitle").textContent = t("SONA KALDIN! 🎉"); $("winText").textContent = `${t("Toplam puanın:")} ${me.score || 0}`; $("again2").classList.add("hidden"); return show("win"); }
   if (shownIndex !== game.index) {
     shownIndex = game.index;
-    onTimeout = () => { $("msg").textContent = "⌛ Süre doldu! Sunucu açıklayınca elenirsin."; };
-    drawQuestion(game.question, `Soru ${game.index + 1}/${game.total}`, me.score || 0, async i => {
-      $("msg").textContent = "Cevabın alındı… Sunucu açıklayacak 🤞";
+    onTimeout = () => { $("msg").textContent = t("⌛ Süre doldu! Sunucu açıklayınca elenirsin."); };
+    drawQuestion(game.question, `${t("Soru")} ${game.index + 1}/${game.total}`, me.score || 0, async i => {
+      $("msg").textContent = t("Cevabın alındı… Sunucu açıklayacak 🤞");
       try { await set(ref(db, `answers/${game.index}/${uid}`), { choice: i, at: serverTimestamp() }); }
-      catch { $("msg").textContent = "Cevap gönderilemedi (süre dolmuş olabilir)."; }
+      catch { $("msg").textContent = t("Cevap gönderilemedi (süre dolmuş olabilir)."); }
     });
   }
   $("score").textContent = me.score || 0;
   if (game.status === "reveal") { stopQuestion(); locked = true; paint(game.correct);
-    $("msg").textContent = chosen === game.correct ? "✅ Doğru! Bir sonraki soruya geçiyorsun." : "💥 BOOM!"; }
+    $("msg").textContent = chosen === game.correct ? t("✅ Doğru! Bir sonraki soruya geçiyorsun.") : "💥 BOOM!"; }
 }
 
 /* ---------- bireysel deneme ---------- */
@@ -109,25 +110,25 @@ function renderLive() {
 const pRef = () => ref(db, `practice/${uid}`);
 async function startSolo() {
   const count = (await get(ref(db, "practiceMeta/count"))).val() || 0;
-  if (!count) return alert("Henüz deneme sorusu eklenmemiş.");
+  if (!count) return alert(t("Henüz deneme sorusu eklenmemiş."));
   try {
     await remove(ref(db, `practiceTries/${uid}`)).catch(() => {});
     await set(pRef(), { name: savedName, index: 0, score: 0, alive: true, startedAt: serverTimestamp() });
-  } catch (e) { return alert("Deneme başlatılamadı: " + e.message); }
+  } catch (e) { return alert(t("Deneme başlatılamadı:") + " " + e.message); }
   soloStep(count);
 }
 async function soloStep(count) {
   const p = (await get(pRef())).val();
   if (p.index >= count) return soloEnd(p, count, true);
   const qd = (await get(ref(db, `practiceQuestions/${p.index}`))).val();
-  onTimeout = () => soloOut(p, count, "⌛ Süre doldu!");
-  drawQuestion({ ...qd, startedAt: p.startedAt }, `Soru ${p.index + 1}/${count}`, p.score, async i => {
+  onTimeout = () => soloOut(p, count, t("⌛ Süre doldu!"));
+  drawQuestion({ ...qd, startedAt: p.startedAt }, `${t("Soru")} ${p.index + 1}/${count}`, p.score, async i => {
     try { await set(ref(db, `practiceTries/${uid}/${p.index}`), { choice: i, at: serverTimestamp() }); }
-    catch { return soloOut(p, count, "⌛ Süre doldu!"); }
+    catch { return soloOut(p, count, t("⌛ Süre doldu!")); }
     try {
       await set(pRef(), { name: p.name, index: p.index + 1, score: p.score + 1, alive: true, startedAt: serverTimestamp() });
-      paint(i); $("msg").textContent = "✅ Doğru!"; stopQuestion(); setTimeout(() => soloStep(count), 1100);
-    } catch { soloOut(p, count, "❌ Yanlış cevap!"); }
+      paint(i); $("msg").textContent = t("✅ Doğru!"); stopQuestion(); setTimeout(() => soloStep(count), 1100);
+    } catch { soloOut(p, count, t("❌ Yanlış cevap!")); }
   });
 }
 async function soloOut(p, count, why) {
@@ -138,7 +139,7 @@ async function soloOut(p, count, why) {
 }
 async function soloEnd(p, count) {
   await saveRecord(p.score);
-  $("winTitle").textContent = "TÜM SORULAR BİTTİ! 🎉"; $("winText").textContent = `${count} sorunun hepsini bildin!`; $("again2").classList.remove("hidden"); show("win");
+  $("winTitle").textContent = t("TÜM SORULAR BİTTİ! 🎉"); $("winText").textContent = `${count} ${t("sorunun hepsini bildin!")}`; $("again2").classList.remove("hidden"); show("win");
 }
 async function saveRecord(score) {
   if (score <= 0) return;
@@ -146,3 +147,7 @@ async function saveRecord(score) {
   if (!old || score > old.score) await set(br, { name: savedName, score, at: serverTimestamp() }).catch(() => {});
 }
 $("again").onclick = $("again2").onclick = () => startSolo();
+
+/* ---------- dil ---------- */
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); startBoard(); });
+setLang(lang);

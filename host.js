@@ -68,7 +68,7 @@ $("addBtn").onclick = async () => {
 async function publishPractice() {
   const l = lists.practiceBank;
   await update(ref(db), {
-    practiceQuestions: l.map(q => ({ text: q.text, options: q.options, level: q.level, duration: q.duration })),
+    practiceQuestions: l.map(q => ({ text: q.text, options: q.options, level: q.level, duration: q.duration, en: q.en || null, pt: q.pt || null })),
     practiceAnswers: l.map(q => q.correct),
     "practiceMeta/count": l.length
   }).catch(e => console.warn(e));
@@ -112,7 +112,7 @@ function renderGame() {
 function publish(index) {
   const q = lists.questions[index];
   return set(ref(db, "game"), { status: "question", index, total: lists.questions.length, qid: q.id,
-    question: { text: q.text, options: q.options, level: q.level, duration: q.duration, startedAt: serverTimestamp() } });
+    question: { text: q.text, options: q.options, level: q.level, duration: q.duration, en: q.en || null, pt: q.pt || null, startedAt: serverTimestamp() } });
 }
 $("startBtn").onclick = () => publish(0);
 $("revealBtn").onclick = async () => {

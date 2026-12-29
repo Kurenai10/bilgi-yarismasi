@@ -59,3 +59,7 @@ footer{opacity:.85;font-size:14px;line-height:1.6}footer b{color:var(--gold)}foo
 .side.left{left:1vw}.side.right{right:1vw;animation-delay:-1.5s}
 @keyframes bob{50%{transform:translateY(-12px)}}
 @media(max-width:1250px){.side{display:none}}
+.menu button i{font-style:normal}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.langs button{padding:6px 10px;font-size:13px;min-width:0;background:#0b1633;box-shadow:none;border:1px solid #2c4a8a}
+.langs button.on{background:linear-gradient(#ffb238,#e25c00);border-color:#ffd23f}
