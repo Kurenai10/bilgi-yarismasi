@@ -54,3 +54,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1p
 .pts{font-family:'Lilita One';font-size:20px;color:var(--gold);text-align:right}.out{opacity:.5;text-decoration:line-through}
 footer{text-align:center;opacity:.5;font-size:12px;margin:30px 0 10px}
 @media(max-width:600px){.opts,.menu{grid-template-columns:1fr}}
+footer{opacity:.85;font-size:14px;line-height:1.6}footer b{color:var(--gold)}footer small{opacity:.6}
+.side{position:fixed;bottom:10px;width:min(19vw,260px);z-index:0;pointer-events:none;filter:drop-shadow(0 0 18px #2c7be580);animation:bob 3s ease-in-out infinite}
+.side.left{left:1vw}.side.right{right:1vw;animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:1250px){.side{display:none}}

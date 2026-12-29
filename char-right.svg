@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340">
+  <defs>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9f0ff"/><stop offset="1" stop-color="#2c7be5"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b78"/><stop offset="1" stop-color="#c81e30"/></linearGradient>
+    <linearGradient id="gun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="328" rx="72" ry="9" fill="#000" opacity=".35"/>
+  <rect x="94" y="262" width="18" height="54" rx="8" fill="#fff"/><rect x="128" y="262" width="18" height="54" rx="8" fill="#fff"/>
+  <ellipse cx="101" cy="318" rx="16" ry="9" fill="#7a0f1a"/><ellipse cx="139" cy="318" rx="16" ry="9" fill="#7a0f1a"/>
+  <path d="M82 205 Q120 188 158 205 L176 275 Q120 290 64 275 Z" fill="url(#dress)" stroke="#6b0d17" stroke-width="4"/>
+  <circle cx="120" cy="222" r="9" fill="#ffd23f" stroke="#8a3500" stroke-width="2"/>
+  <!-- launcher on shoulder -->
+  <g transform="rotate(-22 120 210)">
+    <rect x="30" y="196" width="150" height="30" rx="14" fill="url(#gun)" stroke="#8a3500" stroke-width="4"/>
+    <rect x="22" y="190" width="26" height="42" rx="8" fill="#e25c00" stroke="#8a3500" stroke-width="4"/>
+    <circle cx="35" cy="211" r="9" fill="#1a0b33"/>
+    <rect x="120" y="226" width="14" height="22" rx="4" fill="#8a3500"/>
+  </g>
+  <path d="M92 220 Q84 240 100 250" stroke="#ffd9b8" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <path d="M150 218 Q166 236 150 252" stroke="#ffd9b8" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="122" cy="125" r="72" fill="#ffd9b8" stroke="#c98b62" stroke-width="3"/>
+  <!-- hair with pigtails -->
+  <circle cx="44" cy="150" r="26" fill="url(#h2)" stroke="#0c2f6e" stroke-width="3"/>
+  <circle cx="200" cy="150" r="26" fill="url(#h2)" stroke="#0c2f6e" stroke-width="3"/>
+  <path d="M50 125 Q52 48 122 46 Q192 48 194 125 Q182 92 160 96 Q150 74 122 84 Q96 72 86 96 Q62 92 50 125 Z" fill="url(#h2)" stroke="#0c2f6e" stroke-width="3"/>
+  <!-- snowflake clip -->
+  <g transform="translate(168 70)" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M0-12V12M-10-6 10 6M-10 6 10-6"/></g>
+  <!-- eyes (wink) -->
+  <ellipse cx="96" cy="132" rx="13" ry="17" fill="#1a0b33"/><circle cx="100" cy="126" r="5" fill="#fff"/>
+  <path d="M136 134 Q148 122 160 134" stroke="#1a0b33" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="80" cy="158" rx="11" ry="6" fill="#ff8a8a" opacity=".6"/><ellipse cx="164" cy="158" rx="11" ry="6" fill="#ff8a8a" opacity=".6"/>
+  <path d="M110 162 Q122 172 134 162" stroke="#8a2b00" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

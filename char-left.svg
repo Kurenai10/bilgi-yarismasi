@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
+  <defs>
+    <radialGradient id="bomb" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6b7a99"/><stop offset=".6" stop-color="#1c2340"/><stop offset="1" stop-color="#05070f"/></radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb238"/><stop offset="1" stop-color="#e25c00"/></linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1e5fc4"/></linearGradient>
+  </defs>
+  <ellipse cx="110" cy="328" rx="70" ry="9" fill="#000" opacity=".35"/>
+  <!-- legs -->
+  <rect x="82" y="262" width="20" height="54" rx="9" fill="#173b8f"/><rect x="118" y="262" width="20" height="54" rx="9" fill="#173b8f"/>
+  <ellipse cx="90" cy="318" rx="17" ry="9" fill="#5a2400"/><ellipse cx="130" cy="318" rx="17" ry="9" fill="#5a2400"/>
+  <!-- body -->
+  <path d="M68 205 Q110 185 152 205 L160 270 Q110 285 60 270 Z" fill="url(#suit)" stroke="#0c2f6e" stroke-width="4"/>
+  <path d="M100 200 L110 230 L120 200" fill="#ffd23f"/>
+  <!-- arm holding bomb -->
+  <path d="M150 215 Q178 222 182 250" stroke="#ffd9b8" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M70 215 Q48 235 58 262" stroke="#ffd9b8" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <!-- bomb -->
+  <g>
+    <circle cx="180" cy="270" r="30" fill="url(#bomb)" stroke="#05070f" stroke-width="3"/>
+    <rect x="172" y="234" width="16" height="10" rx="3" fill="#8a5a1e"/>
+    <path d="M180 234 Q186 220 198 216" stroke="#c58b3c" stroke-width="4" fill="none"/>
+    <circle cx="200" cy="214" r="8" fill="#ffd23f"><animate attributeName="r" values="6;10;6" dur=".4s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="214" r="4" fill="#fff"/>
+    <ellipse cx="170" cy="260" rx="8" ry="5" fill="#fff" opacity=".35"/>
+  </g>
+  <!-- head -->
+  <circle cx="110" cy="125" r="72" fill="#ffd9b8" stroke="#c98b62" stroke-width="3"/>
+  <!-- hair -->
+  <path d="M38 120 Q40 50 110 45 Q182 48 184 120 Q170 90 150 98 Q140 70 112 82 Q90 68 72 96 Q52 88 38 120 Z" fill="url(#hair)" stroke="#8a3500" stroke-width="3"/>
+  <path d="M95 50 L110 18 L122 52 Z" fill="url(#hair)" stroke="#8a3500" stroke-width="3"/>
+  <!-- goggles -->
+  <rect x="44" y="88" width="132" height="14" rx="7" fill="#0c2f6e"/>
+  <!-- eyes -->
+  <ellipse cx="84" cy="132" rx="13" ry="17" fill="#1a0b33"/><ellipse cx="136" cy="132" rx="13" ry="17" fill="#1a0b33"/>
+  <circle cx="88" cy="126" r="5" fill="#fff"/><circle cx="140" cy="126" r="5" fill="#fff"/>
+  <ellipse cx="68" cy="158" rx="11" ry="6" fill="#ff8a8a" opacity=".6"/><ellipse cx="152" cy="158" rx="11" ry="6" fill="#ff8a8a" opacity=".6"/>
+  <path d="M96 160 Q110 176 124 160" stroke="#8a2b00" stroke-width="5" fill="#fff" stroke-linecap="round"/>
+</svg>
