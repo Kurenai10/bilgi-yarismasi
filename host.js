@@ -18,7 +18,6 @@ $("logout").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, u => {
   const ok = u && !u.isAnonymous;
-  if (u && !ok) { alert("Bu hesap sunucu değil."); signOut(auth); }
   $("login").classList.toggle("hidden", !!ok); $("panel").classList.toggle("hidden", !ok);
   if (!ok) return;
   onValue(ref(db, "questions"), s => {
