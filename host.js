@@ -39,13 +39,29 @@ onAuthStateChanged(auth, u => {
   });
 });
 
+let editing = null;   // { key, id } düzenlenen soru
+function fillForm(key, q) {
+  editing = { key, id: q.id };
+  $("target").value = key; $("target").disabled = true;
+  $("qText").value = q.text; q.options.forEach((o, i) => $("o" + i).value = o);
+  $("corr").value = q.correct; $("lvl").value = q.level; $("dur").value = q.duration;
+  $("addBtn").textContent = "Değişikliği kaydet"; $("cancelEdit").classList.remove("hidden");
+  $("qText").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function clearForm() {
+  editing = null; $("target").disabled = false;
+  ["qText","o0","o1","o2","o3"].forEach(i => $(i).value = "");
+  $("addBtn").textContent = "Soruyu kaydet"; $("cancelEdit").classList.add("hidden");
+}
+$("cancelEdit").onclick = clearForm;
 $("addBtn").onclick = async () => {
   const options = [0,1,2,3].map(i => $("o" + i).value.trim()), text = $("qText").value.trim(), duration = +$("dur").value, key = $("target").value;
   if (!text || options.some(o => !o)) return alert("Soru ve dört şıkkın hepsini doldurun.");
   if (!(duration >= 5)) return alert("Süre en az 5 saniye olmalı.");
-  const l = lists[key];
-  await push(ref(db, key), { text, options, correct: +$("corr").value, level: $("lvl").value, duration, order: l.length ? l[l.length - 1].order + 1 : 0 });
-  ["qText","o0","o1","o2","o3"].forEach(i => $(i).value = "");
+  const data = { text, options, correct: +$("corr").value, level: $("lvl").value, duration };
+  if (editing) await update(ref(db, `${editing.key}/${editing.id}`), data);
+  else { const l = lists[key]; await push(ref(db, key), { ...data, order: l.length ? l[l.length - 1].order + 1 : 0 }); }
+  clearForm();
 };
 
 // Deneme soruları: metin/şıklar sıra numarasıyla, doğru cevaplar ayrı ve gizli bir yerde yayınlanır.
@@ -63,8 +79,9 @@ function renderList(key) {
   $(key === "questions" ? "qCount" : "pCount").textContent = l.length;
   el.innerHTML = l.map((q, i) => `<tr><td>${i + 1}.</td><td>${esc(q.text)}<br><span class="muted">${q.options.map((o, j) =>
     (j === q.correct ? "✅" : "") + L[j] + ") " + esc(o)).join(" · ")}</span></td><td><span class="pill ${q.level}">${q.level}</span><br>${q.duration} sn</td>
-    <td><button class="sec small" data-up="${i}">↑</button> <button class="red small" data-del="${q.id}">Sil</button></td></tr>`).join("") || `<tr><td class="muted">Henüz soru yok.</td></tr>`;
+    <td><button class="sec small" data-up="${i}">↑</button> <button class="sec small" data-edit="${i}">Düzenle</button> <button class="red small" data-del="${q.id}">Sil</button></td></tr>`).join("") || `<tr><td class="muted">Henüz soru yok.</td></tr>`;
   el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => sure(b, () => remove(ref(db, `${key}/${b.dataset.del}`))));
+  el.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => fillForm(key, l[+b.dataset.edit]));
   el.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; if (!i) return;
     const a = l[i], c = l[i - 1]; update(ref(db, key), { [a.id + "/order"]: c.order, [c.id + "/order"]: a.order }); });
 }
