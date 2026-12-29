@@ -9,6 +9,12 @@ const L = ["A","B","C","D"], POINTS = { kolay: 10, orta: 20, zor: 30 };
 let lists = { questions: [], practiceBank: [] }, game = { status: "idle" }, players = {}, answers = {}, unsubAns = null;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
+// Onay: tarayıcı penceresi yerine düğmeye ikinci kez basma
+function sure(btn, action) {
+  if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; return action(); }
+  btn.dataset.label = btn.textContent; btn.dataset.armed = 1; btn.textContent = "Emin misin? Tekrar bas";
+  setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 3000);
+}
 $("dur").value = DURATIONS.orta;
 $("lvl").onchange = () => $("dur").value = DURATIONS[$("lvl").value];
 $("loginBtn").onclick = () => signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value).catch(e => alert("Giriş başarısız: " + e.message));
@@ -58,7 +64,7 @@ function renderList(key) {
   el.innerHTML = l.map((q, i) => `<tr><td>${i + 1}.</td><td>${esc(q.text)}<br><span class="muted">${q.options.map((o, j) =>
     (j === q.correct ? "✅" : "") + L[j] + ") " + esc(o)).join(" · ")}</span></td><td><span class="pill ${q.level}">${q.level}</span><br>${q.duration} sn</td>
     <td><button class="sec small" data-up="${i}">↑</button> <button class="red small" data-del="${q.id}">Sil</button></td></tr>`).join("") || `<tr><td class="muted">Henüz soru yok.</td></tr>`;
-  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => confirm("Bu soru silinsin mi?") && remove(ref(db, `${key}/${b.dataset.del}`)));
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => sure(b, () => remove(ref(db, `${key}/${b.dataset.del}`))));
   el.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; if (!i) return;
     const a = l[i], c = l[i - 1]; update(ref(db, key), { [a.id + "/order"]: c.order, [c.id + "/order"]: a.order }); });
 }
@@ -107,10 +113,9 @@ $("nextBtn").onclick = () => {
   const alive = Object.values(players).filter(p => !p.eliminated).length;
   game.index + 1 >= game.total || !alive ? update(ref(db, "game"), { status: "finished" }) : publish(game.index + 1);
 };
-$("resetBtn").onclick = async () => {
-  if (!confirm("Canlı yarışma sıfırlansın mı? Cevaplar silinir, puanlar ve elenmeler sıfırlanır.")) return;
+$("resetBtn").onclick = () => sure($("resetBtn"), async () => {
   const upd = { game: { status: "idle" }, answers: null };
   for (const id of Object.keys(players)) { upd[`players/${id}/score`] = 0; upd[`players/${id}/eliminated`] = null; }
   await update(ref(db), upd);
-};
-$("clearBoard").onclick = () => confirm("Tüm deneme rekorları silinsin mi?") && remove(ref(db, "practiceBoard"));
+});
+$("clearBoard").onclick = () => sure($("clearBoard"), () => remove(ref(db, "practiceBoard")));
