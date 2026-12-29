@@ -62,9 +62,14 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b)); startBoard(); });
 function startBoard() {
   if (!uid) return; if (boardUnsub) boardUnsub();
-  const r = tab === "solo" ? query(ref(db, "practiceBoard"), orderByChild("score"), limitToLast(20)) : ref(db, "players");
+  const r = tab === "solo" ? query(ref(db, "practiceBoard"), orderByChild("score"), limitToLast(300)) : ref(db, "players");
   boardUnsub = onValue(r, s => {
-    const rows = Object.values(s.val() || {}).sort((a, b) => (b.score || 0) - (a.score || 0) || (a.eliminated ? 1 : 0) - (b.eliminated ? 1 : 0));
+    const best = {};
+    for (const p of Object.values(s.val() || {})) {
+      const k = String(p.name || "").trim().toLocaleLowerCase("tr");
+      if (!best[k] || (p.score || 0) > (best[k].score || 0)) best[k] = p;
+    }
+    const rows = Object.values(best).sort((a, b) => (b.score || 0) - (a.score || 0) || (a.eliminated ? 1 : 0) - (b.eliminated ? 1 : 0)).slice(0, 20);
     $("board").innerHTML = rows.length ? `<tr><th>#</th><th>${t("Oyuncu")}</th><th style="text-align:right">${tab === "solo" ? t("Doğru") : t("Puan")}</th></tr>` + rows.map((p, i) =>
       `<tr class="r${i + 1}"><td class="rank">${["🥇","🥈","🥉"][i] || i + 1}</td><td class="${p.eliminated ? "out" : ""}">${esc(p.name)}${p.eliminated ? " 💥" : ""}</td><td class="pts">${p.score || 0}</td></tr>`).join("")
       : `<tr><td class="muted center">${tab === "solo" ? t("Henüz rekor yok. İlk sen ol!") : t("Şu an canlı yarışmada kimse yok.")}</td></tr>`;
